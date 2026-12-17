@@ -1,0 +1,11 @@
+<svg viewBox="0 0 84 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="warm" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffe778"/><stop offset=".54" stop-color="#ffad39"/><stop offset="1" stop-color="#ff6442"/></linearGradient>
+    <clipPath id="bands"><path d="M0 0h84v31H0zM0 33h84v6H0zM0 42h84v5H0zM0 50h84v4H0zM0 57h84v3H0z"/></clipPath>
+  </defs>
+  <circle cx="45" cy="40" r="34" fill="url(#warm)" clip-path="url(#bands)"/>
+  <path fill="#102c3c" d="M38 66Q32 37 21 24q13 13 22 42z"/>
+  <path fill="#102c3c" d="M22 26Q8 23 0 34q1-12 16-14-6-4-15-1Q9 10 21 18 18 9 10 6q14 0 16 13Q34 7 47 12 33 14 29 22q15-9 24 6l-9-3 2 3-8-3 2 3-12-2q8 6 6 16l-6-9 1 4-6-9q-8 9-6 18-9-11 5-20z"/>
+  <path fill="#fff" d="M1 62q13-9 32-4t46-1q-15 12-36 9T1 62Z"/>
+  <path fill="#2ce3d0" d="M7 68q11-6 34-1t40-4q-12 15-35 11T7 68Z"/>
+</svg>

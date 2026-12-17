@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#122938"/>
+  <link rel="icon" href="/assets/sun.svg">
+  <link rel="stylesheet" href="/src/ui.css">
+  <link rel="preload" href="/seafront/sky.hdr" as="fetch" crossorigin>
+  <link rel="preload" href="/seafront/coupe.glb" as="fetch" crossorigin>
+  <title>Costa Azul — Free Roam</title>
+  <style>body{margin:0;overflow:hidden;background:#162d40;color:white}canvas{display:block}[hidden]{display:none!important}</style>
+</head>
+<body>
+  <canvas id="game" aria-label="Costa Azul, a third-person open world. Press H for controls."></canvas>
+  <div id="hud">
+    <div id="impact" aria-hidden="true"></div>
+    <div class="brand">
+      <img src="/assets/sun.svg" alt="">
+      <div><h1>Costa Azul</h1><div id="district">Palm Beach</div></div>
+    </div>
+    <div class="status">
+      <button class="clock glass" id="wallet" title="My bag (I)">€50</button>
+      <button class="clock glass" id="climate" title="Time & weather (T)" aria-label="Time and weather"><span id="weatherIcon"></span><span id="clock">15:12</span></button>
+      <button class="round glass" id="sound" title="Sound (B)" aria-label="Toggle sound"></button>
+      <button class="round glass" id="pause" title="Pause (H)" aria-label="Pause and controls"></button>
+    </div>
+    <button id="radar" aria-label="Open island map" title="Island map (M)"><canvas width="420" height="420" id="mini"></canvas></button>
+    <div id="pin" hidden></div>
+    <button id="action" class="glass" hidden><kbd>E</kbd><span></span></button>
+    <div class="help">
+      <button id="mapKey"><kbd>M</kbd>Map</button>
+      <button id="controlsKey"><kbd>H</kbd>Controls</button>
+    </div>
+    <div id="speed" hidden><span id="gear">1</span><strong>000</strong> KM/H<div><i></i></div></div>
+    <div id="damage" hidden><b>Hull</b><div><i></i></div></div>
+    <div id="flightKeys" hidden><kbd>Shift</kbd> Climb <kbd>Space</kbd> Descend</div>
+    <div id="barks" aria-hidden="true"></div>
+    <div id="speech" class="glass" hidden><b></b><span></span></div>
+    <div id="toast" class="glass" role="status" hidden></div>
+  </div>
+  <dialog id="shop" aria-labelledby="shopName">
+    <header><span class="eyebrow">Costa Azul</span><strong></strong><button class="close" aria-label="Close">×</button></header>
+    <h2 id="shopName"></h2>
+    <small></small>
+    <div class="goods"></div>
+    <output aria-live="polite"></output>
+    <button class="switch"></button>
+  </dialog>
+  <div id="overlay" hidden>
+    <section id="panel" role="dialog" aria-modal="true" aria-label="Pause menu">
+      <header><button data-tab="map">Island map</button><button data-tab="controls">Controls</button><button data-tab="world">World</button><button id="resume" aria-label="Resume game"></button></header>
+      <div id="mapTab" class="tab" hidden>
+        <div class="chart"><canvas id="island" width="1450" height="1450" aria-label="Click a location to place a waypoint"></canvas></div>
+        <aside>
+          <div class="eyebrow">Costa Azul</div>
+          <h2>Fast travel</h2>
+          <div id="destinations"></div>
+          <p>Click the map to plot a route.</p>
+          <div id="secrets" title="Talk to locals for clues."></div>
+          <button id="unpin" hidden>Clear waypoint</button>
+        </aside>
+      </div>
+      <div id="controlsTab" class="tab" hidden>
+        <div class="eyebrow">Game paused</div><h2>Controls</h2>
+        <div id="keys"></div>
+        <footer><button class="primary" data-resume>Resume</button><button id="saveGame">Save game</button><button id="mainMenu">Main menu</button><span>Press <kbd>Esc</kbd> to return</span><a href="/credits.txt" target="_blank" rel="noopener">Credits</a></footer>
+      </div>
+      <div id="worldTab" class="tab" hidden>
+        <div class="eyebrow">Environment</div><h2>Time & weather</h2>
+        <label>Time of day <output id="timeOutput"></output><input type="range" min="0" max="1439" id="time"></label>
+        <label class="inline">Day-night cycle <input type="checkbox" id="cycle" checked></label>
+        <div class="presets"><button data-sky="clear">Clear</button><button data-sky="fog">Fog</button><button data-sky="rain">Rain</button></div>
+        <label>Wind <output id="windOutput"></output><input type="range" id="wind" min="0" max="3" step="0.05" value="1"></label>
+        <label class="inline">Graphics<select id="quality"><option value="auto">Adaptive</option><option value="high">High</option><option value="low">Battery saver</option></select></label>
+        <label id="goldChoice" class="inline" hidden>Golden Vela <input type="checkbox" id="gold"></label>
+        <footer><button class="primary" data-resume>Resume</button><button id="defaults">Reset settings</button></footer>
+      </div>
+    </section>
+  </div>
+  <div id="menu" role="dialog" aria-label="Main menu" hidden>
+    <img src="/assets/sun.svg" alt=""><h1>Costa Azul</h1>
+    <div class="eyebrow">Choose a save slot</div>
+    <div id="slots"></div>
+    <p class="hint">The game saves automatically every 20 seconds and when you leave.</p>
+  </div>
+  <div id="loading" role="status">
+    <img src="/assets/sun.svg" alt=""><h1>Costa Azul</h1>
+    <div class="load-track"><i></i></div>
+    <span>Loading island…</span>
+    <button id="retry" class="primary" hidden>Try again</button>
+  </div>
+  <script type="module" src="/src/start.js"></script>
+</body>
+</html>

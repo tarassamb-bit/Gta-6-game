@@ -1,0 +1,105 @@
+COSTA AZUL
+Palm Beach  ·  Artwork and software acknowledgements
+
+Vela GT
+
+Ferrari 458 Italia by vicent091036, licensed under CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6
+https://threejs.org/examples/webgl_materials_car.html
+https://github.com/mrdoob/three.js/blob/r180/examples/models/gltf/ferrari.glb
+
+The geometry was simplified and compressed for the browser. The game adds
+paint, glass and lighting materials, a Costa Azul plate, a driver, steering,
+wheel spin and suspension. No endorsement by the artist or vehicle maker
+is implied.
+
+Other cars
+
+Four models from Mint under CC0 1.0, adapted with wheel pivots, additional
+levels of detail and paint variations.
+https://mint.gg/free-3d-models/silver-sedan-car
+https://mint.gg/free-3d-models/navy-blue-luxury-sedan
+https://mint.gg/free-3d-models/compact-suv
+https://mint.gg/free-3d-models/yellow-taxi-cab
+
+Residents
+
+Universal Base Characters and Universal Animation Library by Quaternius.
+The game combines the source rigs and selected motions with custom clothing,
+textures, accessories, animation blending, head tracking and seating poses.
+https://quaternius.com/packs/universalbasecharacters.html
+https://quaternius.com/packs/universalanimationlibrary.html
+CC0 1.0. The supplied licenses are in /people/characters-license.txt and
+/people/animation-license.txt.
+
+Street furniture, materials, sky and environment lighting
+
+Poly Haven assets under CC0 1.0. Models were combined, simplified or
+reconfigured and textures were resized and compressed for browser use.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Asphalt 04 by Jenelle van Heerden, Sergej Majboroda
+https://polyhaven.com/a/asphalt_04
+
+Concrete Pavers 02 by Amal Kumar
+https://polyhaven.com/a/concrete_pavers_02
+
+Granite Tile 04 by Amal Kumar
+https://polyhaven.com/a/granite_tile_04
+
+Palm Tree Bark by Dimitrios Savva, Rico Cilliers
+https://polyhaven.com/a/palm_tree_bark
+
+White Plaster 02 by Rob Tuytel
+https://polyhaven.com/a/white_plaster_02
+
+Coast Sand 04 by Rob Tuytel, Dario Barresi
+https://polyhaven.com/a/coast_sand_04
+
+Kloofendal 48d Partly Cloudy (Pure Sky) by Greg Zaal, Jarod Guest
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+Modern Evening Street by Grzegorz Wronkowski
+https://polyhaven.com/a/modern_evening_street
+
+Fire Hydrant by Gonçalo Felício
+https://polyhaven.com/a/fire_hydrant
+
+Modular Street Seating by Stuart Attenborrow
+https://polyhaven.com/a/modular_street_seating
+
+Outdoor Table Chair Set 01 by James Ray Cock
+https://polyhaven.com/a/outdoor_table_chair_set_01
+
+Metal Trash Can by GurJas Studios
+https://polyhaven.com/a/metal_trash_can
+
+Planter Box 01 by James Ray Cock
+https://polyhaven.com/a/planter_box_01
+
+Potted Plant 02 by Rico Cilliers
+https://polyhaven.com/a/potted_plant_02
+
+Potted Plant 04 by James Ray Cock
+https://polyhaven.com/a/potted_plant_04
+
+Street Lamp 01 by Josh Dean
+https://polyhaven.com/a/street_lamp_01
+
+Utility Box 01 by James Ray Cock
+https://polyhaven.com/a/utility_box_01
+
+Water Manhole Cover by Raunox
+https://polyhaven.com/a/water_manhole_cover
+
+Standing Chalkboard 01 by ParzivalCG
+https://polyhaven.com/a/standing_chalkboard_01
+
+Runtime and typography
+
+Three.js and Meshoptimizer are distributed under the MIT license.
+Yellowtail, Barlow and Outfit are distributed under the SIL Open Font
+License. The full notices are in /licenses/three.txt, /licenses/meshoptimizer.txt,
+/licenses/yellowtail.txt, /licenses/barlow.txt and /licenses/outfit.txt.
