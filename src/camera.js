@@ -39,7 +39,7 @@ export function followCamera(camera,game,player){
     let room=distance
     for(let i=.28;i<=distance+.16;i+=.17){
       const px=x+sx*i,pz=z+sz*i,py=y+focus+dy*i
-      const blocked=vehicles.some(c=>py<c.y+(c.type===2?1.98:c.type?1.72:1.43)&&py>c.y-.15&&touchesCar(c,px,pz,.157))
+      const blocked=vehicles.some(c=>py<c.y+(c.type===2?1.98:c.type===4?1.14:c.type?1.72:1.43)&&py>c.y-.15&&touchesCar(c,px,pz,.157))
       if(blocked||overlap(px,py-.135,pz,.138,.27)||footing(px,pz,py)>py-.183){
         room=max(.19,i-.25);break
       }

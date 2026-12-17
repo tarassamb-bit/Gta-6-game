@@ -4,6 +4,7 @@ import {matchColorSpace} from './finish.js'
 import {trafficFleet} from './fleet.js'
 import {seafrontAssets,prefetch} from './seafront-assets.js'
 import {grandTourer} from './grand-tourer.js'
+import {motorcycle} from './moto.js'
 import {resolutionController} from './quality.js'
 import {loadPeople,preparePeople} from './person.js'
 import {mountainVillage} from './village.js'
@@ -99,6 +100,7 @@ const slot=activeSlot(),restore=readSlot(slot)
 const secrets=islandSecrets(world,game)
 const showCar=grandTourer(world,assets,game,actors.player)
 const drawCars=trafficFleet(world,game)
+const drawMoto=motorcycle(world,game)
 const drawWildlife=wildlife(world)
 await nextStage(.72,'Finishing Ocean Drive…')
 await assets.ready(t=>progress(.72+.18*t))
@@ -225,7 +227,7 @@ function frame(t){
   shadows();steps();updateEffects(dt);drawTrails(dt)
   if(!import.meta.env.DEV||!window.inspecting)follow(dt)
   world.update(camera.position.x,camera.position.z)
-  updatePlaza(camera);drawCars();showCar(dt)
+  updatePlaza(camera);drawCars();showCar(dt);drawMoto(dt)
   const reflect=quality.reflect(state.quality)
   world.draw(reflect,reflect&&!world.noPost)
   ui.update()

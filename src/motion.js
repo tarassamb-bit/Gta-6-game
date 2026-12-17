@@ -4,7 +4,7 @@ import {height,roadAt,overlap,overlapBox,boxHits,footing,home} from './world.js'
 import {PI,sin,cos,hypot,atan2,abs,min,max,clamp,smooth,mix,damp,angle} from './math.js'
 
 // Yaw zero looks north (-Z), positive turns left. All distances are in metres.
-export const vehicleNames=['Vela GT','Orion','Sierra','City Cab']
+export const vehicleNames=['Vela GT','Orion','Sierra','City Cab','Costa Moto']
 const gravity=9.81,walkingPitch=.063
 export function vehicle(x,z,yaw=0,type=0){
   const road=wheelPlane(x,z,yaw)
@@ -13,8 +13,10 @@ export function vehicle(x,z,yaw=0,type=0){
     pitchV:0,rollV:0,airborne:false,clearance:0,impact:0,landing:0,spin:0,shock:0,cooldown:0,...road}
 }
 const closeToBox=(dx,dz,a,b,w,d,r)=>max(0,abs(dx*a-dz*b)-w)**2+max(0,abs(dx*b+dz*a)-d)**2<r*r
+export const vehicleSize=c=>c?.type===4?[.52,1.12]:[1,2.285]
 export function touchesCar(c,x,z,r){
-  return closeToBox(x-c.x,z-c.z,cos(c.yaw),sin(c.yaw),1,2.29,r)
+  const [w,d]=vehicleSize(c)
+  return closeToBox(x-c.x,z-c.z,cos(c.yaw),sin(c.yaw),w,d+.005,r)
 }
 export function personAt(people,x,y,z,r=.305,h=1.76,ignore=null){
   for(const q of people){
@@ -24,13 +26,14 @@ export function personAt(people,x,y,z,r=.305,h=1.76,ignore=null){
   return null
 }
 export function fitsVehicle(x,z,yaw,others,ignore,people=[],elevation){
-  const a=cos(yaw),b=sin(yaw),w=1,d=2.285
-  const road=height(x,z),y=elevation??road
-  if(road<-.18||height(x-b*1.52,z-a*1.52)<-.18||height(x+b*1.52,z+a*1.52)<-.18)return false
+  const a=cos(yaw),b=sin(yaw),[w,d]=vehicleSize(ignore)
+  const road=height(x,z),y=elevation??road,reach=d*.665
+  if(road<-.18||height(x-b*reach,z-a*reach)<-.18||height(x+b*reach,z+a*reach)<-.18)return false
   if(overlapBox(x,y+.103,z,a,b,w,d,ignore?.type===2?1.62:1.22))return false
   for(const c of others){
     if(c===ignore||abs(x-c.x)>5||abs(z-c.z)>5||abs(c.y-y)>1.95)continue
-    if(boxHits(x,z,a,b,w,d,c.x,c.z,cos(c.yaw),sin(c.yaw),w,d))return false
+    const [W,D]=vehicleSize(c)
+    if(boxHits(x,z,a,b,w,d,c.x,c.z,cos(c.yaw),sin(c.yaw),W,D))return false
   }
   for(const q of people){
     if(abs(q.x-x)>3.3||q.y+1.82<y||q.y>y+1.72)continue
@@ -105,19 +108,21 @@ export function drive(c,dt,throttle,steer,handbrake,cars,rain=0,people=[]){
     if(c.hold>=3)c.unlocked=true
     if(!forward&&v<HYPER[0]-3)c.unlocked=false
   }
-  const engine=forward?(hyper?26:c.type===2?8.7:10.9)*mix(.55,1,health):6.8
-  const power=brake?(hyper?34:21):engine
+  const bike=c.type===4
+  const engine=forward?(hyper?26:bike?15:c.type===2?8.7:10.9)*mix(.55,1,health):6.8
+  const power=brake?(hyper?34:bike?24:21):engine
   v+=dt*traction*(throttle*power-gravity*sin(c.grade))
   v-=Math.sign(v)*min(abs(v),dt*(traction*(friction+v*v*(hyper?.00085:paved?.0044:.031))+(hyper?.0003:.002)*v*v))
-  v=clamp(v,-11.8,(c.hyper?HYPER[c.unlocked?1:0]:46)*mix(.7,1,health))
+  v=clamp(v,-11.8,(c.hyper?HYPER[c.unlocked?1:0]:bike?42:46)*mix(.7,1,health))
   c.turn=damp(c.turn,steer,steer?6.7:10,dt)
   c.cooldown=max(0,c.cooldown-dt)
   c.shock*=Math.exp(-dt*6.4)
   c.spin*=Math.exp(-dt*3.9)
   // A bent corner steers the car on its own, strongest at speed.
   c.pull=(c.pull??0)*Math.exp(-dt*.55)
-  const yaw=c.yaw+c.spin*dt+traction*c.turn*dt*v*(handbrake?.244:.189)/(1+abs(v)*.082)+c.pull*v*dt*.0042
+  const yaw=c.yaw+c.spin*dt+(bike?1.18:1)*traction*c.turn*dt*v*(handbrake?.244:.189)/(1+abs(v)*.082)+c.pull*v*dt*.0042
   c.slip=damp(c.slip,handbrake?clamp(c.turn*v*.47,-9,9):rain*c.turn*v*.05,traction*(handbrake?4.7:6.1),dt)
+  const [w,d]=vehicleSize(c)
   const horizontal=v*mix(1,cos(c.grade),traction)
   const dx=(-sin(yaw)*horizontal+cos(yaw)*c.slip)*dt,dz=(-cos(yaw)*horizontal-sin(yaw)*c.slip)*dt
   const fits=(x,z,a)=>height(x,z)-c.axle<max(.33,abs(v)*dt*.64)&&fitsVehicle(x,z,a,cars,c,people,c.axle)
@@ -127,12 +132,12 @@ export function drive(c,dt,throttle,steer,handbrake,cars,rain=0,people=[]){
     c.x+=dx;c.z+=dz;v*=.91
   }else{
     const x=c.x+dx,z=c.z+dz,a=cos(c.yaw),b=sin(c.yaw)
-    let hit=overlapBox(x,c.axle+.103,z,a,b,1,2.285,c.type===2?1.62:1.22)
+    let hit=overlapBox(x,c.axle+.103,z,a,b,w,d,c.type===2?1.62:1.22)
     if(!hit)for(const other of cars){
       if(other===c||abs(other.y-c.axle)>1.95)continue
-      const A=cos(other.yaw),B=sin(other.yaw)
-      if(boxHits(x,z,a,b,1,2.285,other.x,other.z,A,B,1,2.285)){
-        hit={x:other.x,z:other.z,a:A,b:B,w:1,d:2.285,car:other}
+      const A=cos(other.yaw),B=sin(other.yaw),[W,D]=vehicleSize(other)
+      if(boxHits(x,z,a,b,w,d,other.x,other.z,A,B,W,D)){
+        hit={x:other.x,z:other.z,a:A,b:B,w:W,d:D,car:other}
         break
       }
     }
@@ -179,7 +184,8 @@ export function simulation(cars,people=[]){
     const c=game.car
     if(c.airborne||abs(c.speed)>3.1){say('Slow down to exit');return}
     const a=cos(c.yaw),s=sin(c.yaw)
-    for(const [side,d] of [[-1.6,0],[1.6,0],[-1.6,1],[1.6,1],[0,2.85],[0,-2.85]]){
+    const spots=c.type===4?[[-.92,0],[.92,0],[-.92,.65],[.92,.65],[0,1.85],[0,-1.85]]:[[-1.6,0],[1.6,0],[-1.6,1],[1.6,1],[0,2.85],[0,-2.85]]
+    for(const [side,d] of spots){
       const x=c.x+side*a+d*s,z=c.z-side*s+d*a,y=height(x,z)
       if(!canWalk(x,z,y)||y<.01||abs(y-c.y)>1.5)continue
       Object.assign(p,{x,z,y,vy:0,yaw:c.yaw,grounded:true,swim:false,gait:0,speed:0})
@@ -257,7 +263,7 @@ export function simulation(cars,people=[]){
     }
     if(!game.car){game.car=c;camera.pitch=.187}
     camera.yaw=c.yaw;camera.manual=0;game.snap=true
-    say('Car recovered and repaired')
+    say(c.type===4?'Moto recovered and repaired':'Car recovered and repaired')
   }
   function walk(dt,forward,left,run,slow){
     const len=hypot(forward,left),moving=len>0

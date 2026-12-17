@@ -3,18 +3,19 @@ import {height,overlapBox,boxHits} from './world.js'
 
 // Contact normal points out of the obstacle. Choose the shallowest of the
 // four separating axes for boxes, or the nearest point for a round post.
-export function contact(x,z,yaw,o){
+const dims=c=>c?.type===4?[.52,1.12]:[1,2.285]
+export function contact(x,z,yaw,o,hw=1,hd=2.285){
   const a=cos(yaw),b=sin(yaw),dx=x-o.x,dz=z-o.z
   const side=dx*a-dz*b,along=dx*b+dz*a
   let nx=0,nz=0,depth=Infinity
   if(o.circle){
-    const u=side-clamp(side,-1,1),v=along-clamp(along,-2.285,2.285)
+    const u=side-clamp(side,-hw,hw),v=along-clamp(along,-hd,hd)
     const len=hypot(u,v)
     if(len>.00001)return {nx:(u*a+v*b)/len,nz:(v*a-u*b)/len}
   }
   for(const [u,v] of [[a,-b],[b,a],[o.a,-o.b],[o.b,o.a]]){
     const dist=u*dx+v*dz
-    const penetration=abs(u*a-v*b)+2.285*abs(u*b+v*a)+
+    const penetration=hw*abs(u*a-v*b)+hd*abs(u*b+v*a)+
       o.w*abs(u*o.a-v*o.b)+o.d*abs(u*o.b+v*o.a)-abs(dist)
     if(penetration<depth){
       depth=penetration
@@ -54,15 +55,16 @@ function shove(other,nx,nz,force,c){
   const push=clamp(force*.021,0,.46)
   const x=other.x-nx*push,z=other.z-nz*push
   if(height(x,z)-other.y>.34)return
-  const a=cos(other.yaw),b=sin(other.yaw)
-  if(overlapBox(x,other.y+.103,z,a,b,1,2.285,1.22))return
-  if(boxHits(x,z,a,b,1,2.285,c.x,c.z,cos(c.yaw),sin(c.yaw),1,2.285))return
+  const a=cos(other.yaw),b=sin(other.yaw),[ow,od]=dims(other),[cw,cd]=dims(c)
+  if(overlapBox(x,other.y+.103,z,a,b,ow,od,1.22))return
+  if(boxHits(x,z,a,b,ow,od,c.x,c.z,cos(c.yaw),sin(c.yaw),cw,cd))return
   other.x=x;other.z=z
   other.shock=max(other.shock??0,clamp(force*.028,0,.5))
 }
 
 export function collide(c,o,x,z,vx,vz){
-  const {nx,nz}=contact(x,z,c.yaw,o)
+  const [cw,cd]=dims(c)
+  const {nx,nz}=contact(x,z,c.yaw,o,cw,cd)
   const speed=max(0,-vx*nx-vz*nz)
   // Even a glancing strike can shear a flexible roadside marker.
   const strike=o.fragile?max(speed,hypot(vx,vz)*.55):speed

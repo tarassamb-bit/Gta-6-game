@@ -319,7 +319,7 @@ export function trafficFleet(world,game){
   }
   let builds=0
   for(const [j,c] of game.cars.entries()){
-    if(!j)continue
+    if(!j||c.type===4)continue
     const o=design(c.type,j),s=styles[o.style]
     const root=new T.Group(),lo=new T.Mesh(geometry(o,false),world.mat)
     lo.castShadow=lo.receiveShadow=true

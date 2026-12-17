@@ -51,6 +51,7 @@ export function populate(world){
     return c
   }
   park(4.861,242.16,.009,0,colors[0])
+  park(4.85,236.15,0,4,0x1b716a)
   for(const x of cityX)for(const z of cityZ.slice(1)){
     for(const side of [-1,1]){
       const p=z-40+r.pick([-20,-12,4,20])
